@@ -36,3 +36,8 @@ ansys/**/dp0/
 *.out
 !ansys/results/**
 !ansys/scripts/**
+
+/ansys/scratch/
+/ansys/logs/
+/ansys/.venv/
+/ansys/scripts/__pycache__/

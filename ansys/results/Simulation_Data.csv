@@ -1,0 +1,4 @@
+study,validation_status,nodes,elements,cells,applied_load_N,yield_MPa,max_von_Mises_MPa,max_displacement_mm,tip_displacement_mm,yield_factor,velocity_m_s,alpha_deg,Mach,Cd,drag_N,max_gauge_pressure_Pa,full_reference_area_m2,sector_multiplier,iterations,continuity_residual,drag_max_deviation_last50_pct,playbook_Cd_low,playbook_Cd_high
+FEA-01,PRELIMINARY_LINEAR,42018,22714,,3522,276,104.6353,0.16686,,2.6377,,,,,,,,,,,,,
+FEA-02A,PRELIMINARY_LINEAR_LARGE_DEFLECTION_REVIEW,54720,27573,,215.2,276,84.8688,11.05807,11.05807,3.2521,,,,,,,,,,,,,
+CFD-01,CONVERGED_PRELIMINARY_CD_DISCREPANCY,193196,,177508,,,,,,,143,0,0.420227,0.279570,74.87326,9388.02,0.021382465,8,457,7.4369e-5,0.002577,0.37,0.38
