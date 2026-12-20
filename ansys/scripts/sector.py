@@ -1,18 +1,26 @@
 """45 degree clean exterior sector. Grid indices are radial, angular, axial."""
 import numpy as np
 from pathlib import Path
-import os
+import os, sys
 os.chdir(Path(__file__).resolve().parents[1]/'scratch')
+refined='--refined' in sys.argv
+if refined:
+    Path('comparison').mkdir(exist_ok=True)
+    os.chdir('comparison')
 lin=np.linspace
 def grow(length,n,rate):
     w=np.cumsum(rate**np.arange(n))
     return length*w/w[-1]
 Z=np.r_[-grow(3000,26,1.24)[::-1],lin(0,250,32),lin(250,1280,35)[1:],lin(1280,1460,15)[1:],lin(1460,1650,32)[1:],1653,1656,1656+grow(8000,55,1.135)]
 R=np.r_[lin(2,72,10),82.5-grow(10.5,8,1.3)[::-1][1:],82.5,82.5+grow(34,12,1.26),lin(116.5,342.5,25)[1:],342.5+grow(2157.5,17,1.36)]
+if refined:
+    # Tighten spacing on the body, the fin sides and behind the flat base.
+    R=np.r_[R[R<=82.5],82.5+grow(34,16,1.24),R[R>116.5]]
+    Z=np.r_[Z[Z<=1656],1656+grow(8000,63,1.135)]
 B=np.searchsorted(R,82.5)
 T=np.searchsorted(R,342.5)
 K=np.searchsorted(Z,1656)
-A=16
+A=20 if refined else 16
 I,J,L=len(R)-1,A,len(Z)-1
 ids={}
 points=[]
@@ -31,7 +39,8 @@ def node(i,j,k):
     t=(z-1460-105*s)/(190-105*s)
     half=np.interp(t,[-.25,0,.2,.7,1,1.25],[2,.2,2,2,.2,2])
     start=np.arcsin(half/max(82.5,r))
-    theta=0 if j==0 else start+(np.pi/4-start)*(np.exp(3*(j-1)/(A-1))-1)/(np.exp(3)-1)
+    rate=4.95 if refined else 3.0
+    theta=0 if j==0 else start+(np.pi/4-start)*(np.exp(rate*(j-1)/(A-1))-1)/(np.exp(rate)-1)
     points.append((r*np.cos(theta)*.001,r*np.sin(theta)*.001,z*.001))
     ids[key]=len(points)
     return len(points)
