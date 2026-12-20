@@ -1,0 +1,19 @@
+<engine-database>
+ <engine-list>
+  <engine mfg="IN-SPACe" code="INSPACE-K880" Type="single-use" dia="94.000" len="313.000" initWt="3000.000" propWt="1300.000" delays="P" auto-calc-mass="0" auto-calc-cg="0" avgThrust="878.421" peakThrust="1050.000" burn-time="2.8500" tot-impulse="2503.500">
+   <comments>Representative IN-SPACe 94 mm x 313 mm (~3 kg) APCP solid motor for UVCE Marvel IN-SPACe Rocketry 2027 simulation (2504 Ns, Isp ~196 s)</comments>
+   <data>
+    <eng-data t="0.00000" f="0.0000" m="3000.0000" cg="156.5000"/>
+    <eng-data t="0.05000" f="750.0000" m="2990.2636" cg="156.5000"/>
+    <eng-data t="0.15000" f="1020.0000" m="2944.3080" cg="156.5000"/>
+    <eng-data t="0.50000" f="1050.0000" m="2756.2013" cg="156.5000"/>
+    <eng-data t="1.20000" f="1010.0000" m="2381.8055" cg="156.5000"/>
+    <eng-data t="2.00000" f="920.0000" m="1980.9267" cg="156.5000"/>
+    <eng-data t="2.40000" f="820.0000" m="1800.2197" cg="156.5000"/>
+    <eng-data t="2.60000" f="520.0000" m="1730.6371" cg="156.5000"/>
+    <eng-data t="2.75000" f="160.0000" m="1704.1542" cg="156.5000"/>
+    <eng-data t="2.85000" f="0.0000" m="1700.0000" cg="156.5000"/>
+   </data>
+  </engine>
+ </engine-list>
+</engine-database>

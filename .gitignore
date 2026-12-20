@@ -1,0 +1,38 @@
+# macOS / Windows OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+
+# FreeCAD rolling auto-backups (keep clean .FCStd & .step deliverables)
+*.FCBak
+*.FCStd1
+
+# ANSYS heavy binary solver scratch files (keep all results, PNGs, CSVs, reports & scripts!)
+ansys/**/dp0/
+*.rst
+*.rth
+*.full
+*.esav
+*.osav
+*.emat
+*.mode
+*.page
+*.db
+*.dbb
+*.cas
+*.dat
+*.cas.h5
+*.dat.h5
+*.msh
+*.msh.h5
+*.wbpj.bak
+*.log
+*.err
+*.out
+!ansys/results/**
+!ansys/scripts/**
